@@ -1,0 +1,14 @@
+<UserControl x:Class="EjerciciosUserControl.Controls.CoordinateDisplay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="control">
+    <StackPanel>
+        <TextBlock Text="{Binding Titulo, ElementName=control}"
+                   FontWeight="SemiBold" Margin="0,0,0,3"/>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding CoordenadaX, ElementName=control, StringFormat='X: {0}'}"
+                       Margin="0,0,18,0"/>
+            <TextBlock Text="{Binding CoordenadaY, ElementName=control, StringFormat='Y: {0}'}"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

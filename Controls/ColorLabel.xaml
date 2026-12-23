@@ -1,0 +1,10 @@
+<UserControl x:Class="EjerciciosUserControl.Controls.ColorLabel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="control">
+    <Border Background="{Binding ColorDeFondo, ElementName=control}"
+            CornerRadius="5" Padding="10">
+        <TextBlock Text="{Binding Texto, ElementName=control}"
+                   Foreground="#2C3E50" FontWeight="SemiBold"/>
+    </Border>
+</UserControl>

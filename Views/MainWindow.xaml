@@ -1,0 +1,8 @@
+<Window x:Class="EjerciciosUserControl.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicios de UserControl" Width="980" Height="720"
+        MinWidth="700" MinHeight="480" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="14" Background="#F2F4F7">
+    <Grid/>
+</Window>

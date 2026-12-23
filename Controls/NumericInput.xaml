@@ -1,0 +1,11 @@
+<UserControl x:Class="EjerciciosUserControl.Controls.NumericInput"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="control">
+    <TextBox Text="{Binding Valor, ElementName=control, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             MaxLength="{Binding MaxLength, ElementName=control}"
+             PreviewTextInput="EntradaDeTexto"
+             PreviewKeyDown="PulsarTecla"
+             DataObject.Pasting="PegarTexto"
+             AllowDrop="False"/>
+</UserControl>

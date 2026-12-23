@@ -1,8 +1,90 @@
 <Window x:Class="EjerciciosUserControl.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EjerciciosUserControl.Controls"
         Title="Ejercicios de UserControl" Width="980" Height="720"
         MinWidth="700" MinHeight="480" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="14" Background="#F2F4F7">
-    <Grid/>
+    <DockPanel Margin="12">
+        <Border DockPanel.Dock="Top" Background="#2C3E50"
+                CornerRadius="6" Padding="16" Margin="6,0,6,6">
+            <TextBlock Text="Ejercicios de UserControl" Foreground="White"
+                       FontSize="23" FontWeight="SemiBold"/>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Ejercicio 1 -->
+                <GroupBox Grid.Row="0" Grid.Column="0" Header="1. Etiqueta con color">
+                    <StackPanel>
+                        <controls:ColorLabel Texto="Aprobado" ColorDeFondo="#BCE6C5" Margin="0,0,0,8"/>
+                        <controls:ColorLabel Texto="Pendiente" ColorDeFondo="#FFE8A3"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Ejercicio 2 -->
+                <GroupBox Grid.Row="0" Grid.Column="1" Header="2. Tarjeta de precio">
+                    <UniformGrid Columns="2">
+                        <controls:PriceCard Precio="€49.99" Descripcion="Suscripción mensual" Margin="0,0,6,0"/>
+                        <controls:PriceCard Precio="{Binding PrecioPremium}" Descripcion="Soporte incluido" Margin="6,0,0,0"/>
+                    </UniformGrid>
+                </GroupBox>
+
+                <!-- Ejercicio 3 -->
+                <GroupBox Grid.Row="1" Grid.Column="0" Header="3. Entrada numérica">
+                    <StackPanel>
+                        <TextBlock Text="Cantidad (3 dígitos)" Margin="0,0,0,4"/>
+                        <controls:NumericInput Valor="{Binding Cantidad, Mode=TwoWay}" MaxLength="3"/>
+
+                        <TextBlock Text="Stock (6 dígitos)" Margin="0,10,0,4"/>
+                        <controls:NumericInput Valor="{Binding Stock, Mode=TwoWay}" MaxLength="6"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Ejercicio 4 -->
+                <GroupBox Grid.Row="1" Grid.Column="1" Header="4. Indicador de alerta">
+                    <StackPanel>
+                        <controls:AlertIndicator MensajePrincipal="Conexión OK" AlertaActiva="False"
+                                                 MensajeAdvertencia="Error de red."/>
+
+                        <CheckBox x:Name="activarAlerta" Content="Activar advertencia"
+                                  IsChecked="True" Margin="0,14,0,5"/>
+                        <controls:AlertIndicator MensajePrincipal="Procesando datos"
+                                                 AlertaActiva="{Binding IsChecked, ElementName=activarAlerta}"
+                                                 MensajeAdvertencia="Alta latencia."/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Ejercicio 5 -->
+                <GroupBox Grid.Row="2" Grid.Column="0" Header="5. Entrada con longitud máxima">
+                    <StackPanel>
+                        <controls:FixedLengthInput LongitudMáxima="8" Placeholder="Escriba código postal"
+                                                   Valor="{Binding CodigoPostal, Mode=TwoWay}" Margin="0,0,0,12"/>
+                        <controls:FixedLengthInput LongitudMáxima="4" Placeholder="PIN de seguridad"
+                                                   Valor="{Binding PINUsuario, Mode=TwoWay}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Ejercicio 6 -->
+                <GroupBox Grid.Row="2" Grid.Column="1" Header="6. Visualizador de coordenadas">
+                    <StackPanel>
+                        <controls:CoordinateDisplay Titulo="Posición GPS"
+                                                    CoordenadaX="12.55" CoordenadaY="-78.10" Margin="0,0,0,14"/>
+                        <controls:CoordinateDisplay Titulo="Posición actual"
+                                                    CoordenadaX="{Binding Latitud}" CoordenadaY="{Binding Longitud}"/>
+                    </StackPanel>
+                </GroupBox>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
 </Window>

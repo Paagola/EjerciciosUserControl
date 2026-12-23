@@ -1,0 +1,34 @@
+name: Compilar WPF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compilar
+        run: dotnet build EjerciciosUserControl.sln -c Release
+      - name: Comprobar que se abre la ventana
+        shell: pwsh
+        run: |
+          $aplicacion = Start-Process "bin/Release/net8.0-windows/EjerciciosUserControl.exe" -PassThru
+          try {
+            for ($intento = 0; $intento -lt 30; $intento++) {
+              Start-Sleep -Milliseconds 500
+              $aplicacion.Refresh()
+              if ($aplicacion.HasExited) { throw "La aplicación se cerró al arrancar." }
+              if ($aplicacion.MainWindowHandle -ne 0) { break }
+            }
+            if ($aplicacion.MainWindowHandle -eq 0) { throw "La ventana no se abrió." }
+            Write-Host "Ventana abierta correctamente."
+          }
+          finally {
+            if (!$aplicacion.HasExited) { Stop-Process -Id $aplicacion.Id }
+          }
